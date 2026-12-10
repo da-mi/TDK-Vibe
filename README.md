@@ -29,3 +29,30 @@ pio run
 ```
 
 The configured PlatformIO board target is `esp32-c6-devkitc-1` with the Arduino framework.
+
+
+## Using TDK Vibe
+
+### Wi-Fi setup and dashboard
+
+TDK Vibe runs its web server on the ESP32-C6; no separate server or app is needed. On first boot, or if it cannot connect to its saved network, the device starts an open Wi-Fi network named **TDK-Vibe-Setup**. Connect to it and open the setup page at the IP address shown on the display. Enter the Wi-Fi network name and password you want the device to use. The settings are saved, and the device restarts to connect. If it cannot connect within 15 seconds, it returns to setup mode.
+
+A mobile phone hotspot is a convenient network to use: enter the hotspot’s Wi-Fi name and password during setup. Once the ESP32 is connected, open the IP address shown on its status screen in a browser on a device connected to the same hotspot. You can also try `http://tdkvibe.local` on a network that supports mDNS.
+
+The dashboard shows live accelerometer and gyroscope readings, a 3D orientation view, and shock alerts. It also lets you adjust the display backlight, LED and background colors, shock threshold, and UTC offset. The clock screen gets its time from NTP, so it needs an internet connection.
+
+### On-device screens
+
+Short-press the **BOOT** button to cycle through these screens:
+
+1. **Status** — Wi-Fi mode, network name, IP address, LED color, and current accelerometer and gyroscope readings.
+2. **Accelerometer plot** — scrolling X, Y, and Z acceleration traces in g.
+3. **Gyroscope plot** — scrolling X, Y, and Z rotation-rate traces in degrees per second (dps).
+4. **Accelerometer bars** — live bars and values for the three acceleration axes.
+5. **Clock** — date and time, synchronized over the network; the layout changes with device orientation.
+
+Hold **BOOT** for 5 seconds to reset Wi-Fi credentials and settings.
+
+### Sensor fusion and orientation
+
+The MPU-6050 supplies acceleration and rotation-rate measurements. The firmware combines these readings using a Mahony AHRS sensor-fusion algorithm, producing an orientation quaternion and roll, pitch, and yaw angles. The dashboard uses the quaternion to animate its 3D orientation view and displays the angles alongside it. Because the MPU-6050 has no magnetometer, yaw is not tied to magnetic north and can drift over time.
