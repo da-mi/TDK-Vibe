@@ -18,6 +18,9 @@ The 3D-printable shell model is available at [cad/imushell.STL](cad/imushell.STL
 
 - [Waveshare ESP32-C6-LCD-1.47](https://docs.waveshare.com/ESP32-C6-LCD-1.47?variant=ESP32-C6-LCD-1.47) development board with an integrated 1.47-inch ST7789 display
 - TDK InvenSense [MPU-6050 IMU](https://product.tdk.com/system/files/dam/doc/product/sensor/mortion-inertial/imu/data_sheet/mpu-6000-datasheet1.pdf), connected over I2C (SDA: GPIO 18, SCL: GPIO 20). MPU-6050 modules are easy to find on Amazon; search for "MPU-6050 module".
+- Use short wires and solder the IMU's SDA pin to GPIO 18 and SCL pin to GPIO 20 on the ESP32-C6 board.
+- Solder the IMU's power and ground pins to the corresponding board pins (GND and 3.3V or 5V).
+- Use 4 M2x6 screws to assemble the enclosure
 
 Build with PlatformIO using the environment in `platformio.ini`:
 
